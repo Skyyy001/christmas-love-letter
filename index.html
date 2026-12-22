@@ -3,55 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f9f2e9">
-  <title>A Christmas Letter</title>
-  <meta name="description" content="A little Christmas surprise for someone special.">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="script.js"></script>
+  <meta name="theme-color" content="#fbf3f9">
+  <meta name="description" content="A Christmas surprise for my babyy.">
+  <title>A Christmas Surprise ♡</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="script.js?v=2"></script>
 </head>
-<body>
+<body data-screen="welcome">
   <div class="snow" id="snow" aria-hidden="true"></div>
-  <main class="page">
-    <section class="welcome" id="welcome" aria-labelledby="greeting">
-      <div class="stationery">
-        <div class="stamp" aria-hidden="true"><span>✦</span><small>DEC<br>25</small></div>
-        <p class="salutation" id="recipient"></p>
-        <h1 id="greeting">A little something<br>for <em>you.</em></h1>
-        <button type="button" class="bouquet-button" id="openLetter" aria-label="Open your Christmas letter" aria-controls="surprise" aria-expanded="false">
-          <span class="glow" aria-hidden="true"></span>
-          <img src="bouquet.png" alt="A bouquet of burgundy roses" class="bouquet" width="480" height="480" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-          <span class="flower-fallback" hidden aria-hidden="true">💐</span>
-          <span class="open-label">Open your surprise <span aria-hidden="true">♡</span></span>
-        </button>
-        <p class="hint">Tap the flowers to open your letter.</p>
-      </div>
-      <p class="footer-note">Made with love <span aria-hidden="true">♥</span></p>
+  <main>
+    <section class="screen welcome" id="welcome" aria-labelledby="welcomeTitle">
+      <h1 id="welcomeTitle" tabindex="-1">hi, babyyy!</h1>
+      <button type="button" class="bouquet-button" id="openFlowers" aria-label="Click the flowers to proceed">
+        <img src="bouquet.png?v=2" alt="A beautiful bouquet of violet flowers" width="1155" height="1362" class="bouquet">
+      </button>
+      <p class="tap-hint">click the flowers to proceed</p>
     </section>
 
-    <section class="surprise" id="surprise" hidden aria-labelledby="letterTitle">
-      <article class="letter" id="letter">
-        <div class="letter-top" aria-hidden="true"><span></span><span>✶</span><span></span></div>
-        <p class="date">DECEMBER 25</p>
-        <h2 id="letterTitle" tabindex="-1"></h2>
-        <div class="letter-body" id="letterBody"></div>
-        <p class="signature">Always yours,<br><span id="sender"></span></p>
-        <div class="seal" aria-hidden="true">♡</div>
-      </article>
-      <section class="memories" aria-labelledby="memoryTitle">
-        <p class="eyebrow">OUR LITTLE MOMENTS</p>
-        <h2 id="memoryTitle">My favorite <em>memories.</em></h2>
-        <div id="gallery" class="gallery"></div>
-      </section>
-      <div class="closing">
-        <span aria-hidden="true">✧</span>
-        <h2 id="closingText"></h2>
-        <p>Here's to more memories together.</p>
-        <button type="button" id="replay" class="replay">Read it again</button>
+    <section class="screen lock-screen" id="lock" hidden aria-labelledby="lockTitle">
+      <div class="pin-card">
+        <span class="lock-heart" aria-hidden="true">♡</span>
+        <h1 id="lockTitle" tabindex="-1">Our special date</h1>
+        <p class="pin-instructions">Enter the 4-digit code.</p>
+        <p class="date-hint">Hint: Kailan naging tayo? <span>(MMDD)</span></p>
+        <div class="pin-boxes" id="pinBoxes" role="group" aria-label="Four-digit code">
+          <span class="pin-digit" aria-label="Digit 1, empty"></span>
+          <span class="pin-digit" aria-label="Digit 2, empty"></span>
+          <span class="pin-digit" aria-label="Digit 3, empty"></span>
+          <span class="pin-digit" aria-label="Digit 4, empty"></span>
+        </div>
+        <p class="pin-feedback" id="pinFeedback" role="status" aria-live="polite"></p>
+        <div class="keypad" id="keypad" aria-label="Number keypad">
+          <button type="button" data-digit="1">1</button>
+          <button type="button" data-digit="2">2</button>
+          <button type="button" data-digit="3">3</button>
+          <button type="button" data-digit="4">4</button>
+          <button type="button" data-digit="5">5</button>
+          <button type="button" data-digit="6">6</button>
+          <button type="button" data-digit="7">7</button>
+          <button type="button" data-digit="8">8</button>
+          <button type="button" data-digit="9">9</button>
+          <button type="button" class="key-action" id="clearPin">Clear all</button>
+          <button type="button" data-digit="0">0</button>
+          <button type="button" class="key-action" id="deletePin">Delete</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen claim-screen" id="claim" hidden aria-labelledby="claimTitle">
+      <span class="claim-heart" aria-hidden="true">♡</span>
+      <h1 id="claimTitle" tabindex="-1">you're here na po babyy, kaya mahal na mahal kita ehh🤭</h1>
+      <button type="button" id="claimButton" class="claim-button">claim your surprise here</button>
+    </section>
+
+    <section class="letter-screen" id="letterScreen" hidden aria-labelledby="letterTitle">
+      <div class="letter-layout">
+        <header class="letter-heading">
+          <div class="header-decoration" aria-hidden="true">✦ &nbsp; ❋ &nbsp; ✦</div>
+          <h1 id="letterTitle" tabindex="-1">Merry Christmas my babyy!</h1>
+        </header>
+        <article class="letter-paper" aria-label="A Christmas love letter">
+          <span class="paper-corner top-left" aria-hidden="true">✧</span>
+          <span class="paper-corner top-right" aria-hidden="true">✧</span>
+          <span class="paper-corner bottom-left" aria-hidden="true">✧</span>
+          <span class="paper-corner bottom-right" aria-hidden="true">✧</span>
+          <div class="paper-ornament" aria-hidden="true"><span></span><b>♡</b><span></span></div>
+          <p class="dear" id="dear">My babyy,</p>
+          <div class="letter-body" id="letterBody"></div>
+          <p class="signature" id="signature">With all my love,<br><em>Your babyy ♡</em></p>
+          <button class="skip-button" type="button" id="skipWriting">Skip animation</button>
+        </article>
+        <section class="memories" id="memories" aria-labelledby="memoryTitle">
+          <h2 id="memoryTitle">Our little memories ♡</h2>
+          <div class="gallery" id="gallery"></div>
+        </section>
+        <footer class="ending">
+          <p id="endingText">Merry Christmas, my babyy. I love you! ♡</p>
+          <button type="button" class="replay-button" id="replay">Read it again</button>
+        </footer>
       </div>
     </section>
   </main>
+
   <dialog id="photoDialog" aria-label="Photo memory">
-    <button id="closePhoto" class="close-photo" type="button" aria-label="Close photo">×</button>
+    <button type="button" class="close-photo" id="closePhoto" aria-label="Close photo">×</button>
     <img id="largePhoto" alt="">
     <p id="photoCaption"></p>
   </dialog>

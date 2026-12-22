@@ -1,15 +1,17 @@
 # Christmas Love Letter
 
-An original, mobile-friendly Christmas surprise made with HTML, CSS and JavaScript. Tap the bouquet to open a letter, view photo memories and replay the surprise.
+A mobile-friendly, four-screen Christmas surprise built with HTML, CSS and JavaScript.
 
-## Edit the gift
+1. Click the violet bouquet.
+2. Enter the four-digit special-date code. The keypad automatically checks the code and clears incorrect attempts.
+3. Claim your surprise.
+4. Read the animated Christmas letter and view three photo memories.
 
-Open `script.js` and edit the `GIFT` object near the top.
+## Personalize the gift
 
-- Set `recipient` and `sender` to your names or nicknames.
-- Replace `title`, `message` and `closing` with your own words.
-- Upload your own pictures to this repository (for example, `photo1.jpg`, `photo2.jpg`, `photo3.jpg`).
-- Replace the empty photo paths with the correct filenames and change captions:
+Open `script.js` and edit the `GIFT` object at the top. Change the heading, salutation, signature, message and ending to your own words. The current letter is a sample.
+
+To add three pictures, upload them to this repository (for example, `photo1.jpg`, `photo2.jpg`, and `photo3.jpg`) and edit the photo paths:
 
 ```js
 photos: [
@@ -19,16 +21,10 @@ photos: [
 ]
 ```
 
-The included letter is a sample and the gallery has empty placeholders until you supply photos.
+## Run and share
 
-## Run locally
+Open `index.html` locally, or use the published website at https://skyyy001.github.io/christmas-love-letter/.
 
-Clone or download the repository, open it in VS Code, and open `index.html` in a browser. No dependencies or server are required.
+No database or dependencies are needed. The code gate is a playful interaction, not a secure password; the code, letter and uploaded files are visible in this public repository. Only add personal messages and photos you're comfortable sharing publicly.
 
-## Hosting
-
-The site uses static HTML, CSS and JavaScript, so GitHub Pages can host it from the repository root. After Pages finishes deploying, use the deployed link to share the gift or make a QR code.
-
-**Privacy:** a public GitHub repository and GitHub Pages site can be viewed by anyone. Add only messages and photos you are comfortable publishing.
-
-The rose bouquet is original generated imagery. The layout and sample letter are original.
+The violet flower bouquet is original generated imagery.
