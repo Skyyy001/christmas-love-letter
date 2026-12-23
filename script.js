@@ -17,9 +17,9 @@ const GIFT = {
   ending: "Merry Christmas, my babyy. I love you! ♡",
   photos: [
     // Upload three photos to the repository root and add the filenames below.
-    { src: "", caption: "Our favorite day" },
-    { src: "", caption: "My happy place" },
-    { src: "", caption: "More memories to come" }
+    { src: "photo1.webp", caption: "Our favorite day" },
+    { src: "photo2.webp", caption: "My happy place" },
+    { src: "photo3.webp", caption: "More memories to come" }
   ]
 };
 // ====================================================
